@@ -8,6 +8,10 @@ import RecipeItem from "./components/RecipeItem";
 import Footer from "./components/Footer";
 import NotFound from "./components/NotFound";
 
+// API base can be overridden (e.g. a local proxy) via REACT_APP_API_BASE.
+const API_BASE =
+  process.env.REACT_APP_API_BASE || "https://forkify-api.herokuapp.com";
+
 const App = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [recipes, setRecipes] = useState([]);
@@ -44,7 +48,7 @@ const App = () => {
       setLoading(true); // set the loading value to true if it takes a while to fetch the data.
 
       const res = await fetch(
-        `https://forkify-api.herokuapp.com/api/v2/recipes?search=${searchQuery}`
+        `${API_BASE}/api/v2/recipes?search=${searchQuery}`
       );
       if (!res.ok) throw new Error("Something went wrong!"); // If there's a server error, this message will show up.
 
@@ -57,8 +61,16 @@ const App = () => {
       setLoading(false); // Loading must be false after getting the recipes.
     } catch (err) {
       setError(err.message); // set the error message to the error variable
+    } finally {
+      setLoading(false);
     }
   };
+
+  // Load a real starting set so the home page is never an empty shell.
+  useEffect(() => {
+    getData("pasta");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Checking the existance of local data
   const checkLocalData = (data) => {
@@ -78,7 +90,7 @@ const App = () => {
 
   // fetching a certain item with a specific item id in the favourites page
   const favouriteHandler = (id) => {
-    fetch(`https://forkify-api.herokuapp.com/api/v2/recipes/${id}`)
+    fetch(`${API_BASE}/api/v2/recipes/${id}`)
       .then((res) => res.json())
       .then((data) => checkLocalData(data?.data?.recipe));
 
@@ -92,7 +104,7 @@ const App = () => {
 
   return (
     <>
-      <div className="app min-h-screen bg-rose-50 text-gray-600 text-lg">
+      <div className="app min-h-screen text-stone-700 text-lg" style={{ background: "linear-gradient(180deg,#fff7ed 0%,#ffedd5 45%,#fff7ed 100%)" }}>
         <Navbar
           savedItems={savedItems}
           searchQuery={searchQuery}
