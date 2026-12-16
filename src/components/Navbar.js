@@ -10,14 +10,14 @@ const Navbar = ({
   // manupulating nav active class
   const navActive = ({ isActive }) => {
     return {
-      color: isActive ? "#f43f5e" : null,
+      color: isActive ? "#ea580c" : null,
     };
   };
 
   return (
     <div className="navbar flex justify-between items-center container mx-auto py-8 flex-col lg:flex-row gap-5 lg:gap-0">
-      <h2 className="logo text-2xl font-bold lowercase italic">
-        Culli<span className="text-rose-500">Novate</span>
+      <h2 className="logo text-3xl font-bold" style={{ fontFamily: "Georgia, serif" }}>
+        Culli<span className="text-orange-600 italic">Novate</span>
       </h2>
       <form className="search-bar" onSubmit={searchHandler}>
         <input
@@ -25,9 +25,10 @@ const Navbar = ({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           type="search"
-          placeholder="Search for the recipe..."
+          placeholder="Search pasta, pizza, salad…"
+          aria-label="Search recipes"
           required
-          className="bg-white/75 p-3 px-8 lg:w-96 rounded-full outline-none shadow-lg shadow-rose-100 focus:shadow-rose-200 duration-300"
+          className="bg-white p-3 px-8 lg:w-96 w-full rounded-full outline-none shadow-lg shadow-orange-200/60 ring-1 ring-orange-100 focus:ring-2 focus:ring-orange-500 duration-300"
         />
       </form>
       <ul className="menu flex gap-5">
